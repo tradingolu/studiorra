@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studiorra — A studio for ideas that ship</title>
+<meta name="description" content="Studiorra is an independent design studio building brand systems, digital products, and the occasional loud experiment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #151312;
+    --ink-2: #3b3632;
+    --paper: #f3ede3;
+    --paper-2: #e9e1d2;
+    --line: #d9cfbc;
+    --accent: #d74e1f;
+    --accent-2: #1d3a2f;
+    --radius: 14px;
+    --maxw: 1200px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap {
+    width: min(var(--maxw), 92%);
+    margin: 0 auto;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: saturate(1.2) blur(8px);
+    background: color-mix(in oklab, var(--paper) 82%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .brand .mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center;
+    font-family: 'Fraunces', serif; font-size: 18px;
+  }
+  .nav ul {
+    display: flex; gap: 28px; list-style: none; margin: 0; padding: 0;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .cta {
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--ink); color: var(--paper);
+    font-size: 14px; font-weight: 500;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .nav .cta:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+  @media (max-width: 780px) {
+    .nav ul { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 24px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+  h1.display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(44px, 7.2vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0 0 24px;
+    max-width: 14ch;
+  }
+  h1.display em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .lede {
+    font-size: clamp(17px, 1.4vw, 19px);
+    color: var(--ink-2);
+    max-width: 56ch;
+    margin: 0 0 36px;
+  }
+  .row-actions {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 22px; border-radius: 999px;
+    font-weight: 500; font-size: 15px;
+    border: 1px solid transparent;
+    transition: transform .15s ease, background .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn .arrow { transition: transform .2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .hero-meta {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  .hero-meta .cell .n {
+    font-family: 'Fraunces', serif;
+    font-size: 34px; line-height: 1; font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .hero-meta .cell .l { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+
+  @media (max-width: 780px) {
+    .hero-meta { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Decorative marks in hero */
+  .hero-mark {
+    position: absolute;
+    right: -40px; top: 60px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffb089, var(--accent) 70%);
+    filter: blur(0.5px);
+    opacity: .85;
+    pointer-events: none;
+  }
+  .hero-mark.small {
+    width: 80px; height: 80px;
+    background: var(--accent-2);
+    right: 230px; top: 280px;
+    opacity: .95;
+  }
+  @media (max-width: 780px) {
+    .hero-mark { width: 180px; height: 180px; right: -60px; }
+    .hero-mark.small { display: none; }
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .marquee .track {
+    display: flex; gap: 64px; white-space: nowrap;
+    padding: 22px 0;
+    animation: slide 32s linear infinite;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--ink-2);
+  }
+  .marquee .track span { display: inline-flex; align-items: center; gap: 64px; }
+  .marquee .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 0; }
+  .section-head {
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 24px; margin-bottom: 48px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 4.2vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 18ch;
+  }
+  .section-head p {
+    color: var(--ink-2); max-width: 44ch; margin: 0;
+  }
+  .kicker {
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-2); margin-bottom: 14px;
+  }
+
+  /* ---------- Services grid ---------- */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .service {
+    padding: 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    transition: background .2s ease;
+  }
+  .service:hover { background: var(--paper-2); }
+  .service .num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px; color: var(--accent);
+    letter-spacing: .04em;
+    margin-bottom: 28px;
+  }
+  .service h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .service p { color: var(--ink-2); margin: 0 0 16px; font-size: 15px; }
+  .service ul {
+    margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2);
+  }
+  .service ul li {
+    padding: 6px 0;
+    border-top: 1px dashed var(--line);
+  }
+  @media (max-width: 900px) {
+    .services { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Work showcase ---------- */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+  }
+  .card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.06); }
+  .card .cover {
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
+  }
+  .card .meta {
+    padding: 18px 20px 22px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  }
+  .card .meta .t {
+    font-family: 'Fraunces', serif; font-size: 22px; line-height: 1.1;
+  }
+  .card .meta .y { font-size: 13px; color: var(--ink-2); }
+  .card.span-4 { grid-column: span 4; }
+  .card.span-2 { grid-column: span 2; }
+  .card.span-3 { grid-column: span 3; }
+  @media (max-width: 900px) {
+    .card.span-4, .card.span-3, .card.span-2 { grid-column: span 6; }
+  }
+
+  /* Hand-drawn-ish artful covers */
+  .cover-1 {
+    background:
+      radial-gradient(120% 80% at 10% 10%, #ffd7b8 0, transparent 60%),
+      linear-gradient(135deg, #f6b58a 0%, #d74e1f 100%);
+  }
+  .cover-2 {
+    background:
+      radial-gradient(60% 60% at 70% 30%, #b6d3c3 0, transparent 65%),
+      linear-gradient(135deg, #1d3a2f 0%, #0d1f19 100%);
+    color: var(--paper);
+  }
+  .cover-3 {
+    background:
+      repeating-linear-gradient(45deg, #e9e1d2 0 14px, #d9cfbc 14px 28px);
+  }
+  .cover-4 {
+    background:
+      radial-gradient(120% 80% at 80% 80%, #f6c44a 0, transparent 60%),
+      linear-gradient(135deg, #1b1b1b 0%, #3b3632 100%);
+    color: var(--paper);
+  }
+  .cover-5 {
+    background:
+      radial-gradient(80% 80% at 20% 30%, #fff 0, transparent 70%),
+      linear-gradient(160deg, #e5d7ff 0%, #a38bff 100%);
+  }
+  .cover svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .cover-tag {
+    position: absolute; left: 16px; top: 16px;
+    font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+    padding: 6px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.85); color: var(--ink);
+  }
+
+  /* ---------- Process ---------- */
+  .process {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    padding: 64px 48px;
+  }
+  .process .grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 32px; margin-top: 40px;
+  }
+  .process h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 3.6vw, 48px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+    margin: 0;
+  }
+  .process .step .n {
+    font-family: 'Fraunces', serif;
+    font-size: 42px; color: var(--accent);
+    line-height: 1; margin-bottom: 14px;
+  }
+  .process .step h4 {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: 22px; margin: 0 0 10px;
+  }
+  .process .step p {
+    color: color-mix(in oklab, var(--paper) 70%, transparent);
+    font-size: 15px; margin: 0;
+  }
+  @media (max-width: 900px) {
+    .process { padding: 40px 24px; }
+    .process .grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ---------- Testimonial ---------- */
+  .pull {
+    padding: 120px 0;
+  }
+  .pull blockquote {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.6vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 32px;
+    max-width: 22ch;
+  }
+  .pull blockquote em {
+    font-style: italic; color: var(--accent);
+  }
+  .pull .who {
+    display: flex; align-items: center; gap: 14px;
+    color: var(--ink-2); font-size: 14px;
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #d74e1f, #1d3a2f);
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-band {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 96px 0;
+    background: var(--paper-2);
+  }
+  .cta-band .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 32px;
+  }
+  .cta-band h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 54px);
+    letter-spacing: -0.02em;
+    margin: 0; max-width: 18ch; line-height: 1.02;
+  }
+  .cta-band h2 em { font-style: italic; color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 48px 0 40px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  footer .wrap {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 40px;
+  }
+  footer h5 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--ink); margin: 0 0 14px;
+  }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { padding: 4px 0; }
+  footer li a:hover { color: var(--ink); }
+  footer .fine {
+    margin-top: 40px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 12px; color: var(--ink-2);
+  }
+  footer .bigmark {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(64px, 12vw, 180px);
+    line-height: 0.9; letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 40px 0 0;
+  }
+  @media (max-width: 780px) {
+    footer .wrap { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Studiorra home">
+      <span class="mark">S</span>
+      <span>Studiorra</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#studio">Studio</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="#contact">Start a project →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Independent design studio · Est. 2019</div>
+      <h1 class="display">A studio for ideas that <em>actually</em> ship.</h1>
+      <p class="lede">
+        Studiorra is a small, independent practice building brand systems, digital products,
+        and the occasional loud experiment. We partner with founders and in‑house teams
+        from first pixel to last pull request.
+      </p>
+      <div class="row-actions">
+        <a class="btn btn-primary" href="#contact">Book an intro call <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#work">See selected work</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="cell"><div class="n">62</div><div class="l">Projects shipped</div></div>
+        <div class="cell"><div class="n">14</div><div class="l">Awwwards &amp; FWAs</div></div>
+        <div class="cell"><div class="n">7</div><div class="l">Year practice</div></div>
+        <div class="cell"><div class="n">100%</div><div class="l">Repeat clients last year</div></div>
+      </div>
+    </div>
+    <div class="hero-mark" aria-hidden="true"></div>
+    <div class="hero-mark small" aria-hidden="true"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Brand · Identity · Websites · Product · Motion · Type · Packaging · Editorial · Brand · Identity · Websites · Product · Motion · Type · Packaging · Editorial ·</span>
+      <span>Brand · Identity · Websites · Product · Motion · Type · Packaging · Editorial · Brand · Identity · Websites · Product · Motion · Type · Packaging · Editorial ·</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">What we do</div>
+          <h2>A compact team with a long set of tools.</h2>
+        </div>
+        <p>We keep the disciplines tight so the thinking can stay connected. One team handles strategy, identity, and the final shipping codebase.</p>
+      </div>
+
+      <div class="services">
+        <article class="service reveal">
+          <div class="num">01 / Brand</div>
+          <h3>Identity &amp; Systems</h3>
+          <p>Positioning, naming, visual identity, and the guidelines that make it survive contact with reality.</p>
+          <ul>
+            <li>Strategy &amp; narrative</li>
+            <li>Logo &amp; wordmark</li>
+            <li>Type &amp; colour systems</li>
+            <li>Brand guidelines</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <div class="num">02 / Digital</div>
+          <h3>Websites &amp; Product</h3>
+          <p>Marketing sites, app interfaces, and internal tools. Designed and built end‑to‑end by the same four people.</p>
+          <ul>
+            <li>UX &amp; UI design</li>
+            <li>Design systems</li>
+            <li>Front‑end engineering</li>
+            <li>CMS &amp; performance</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <div class="num">03 / Craft</div>
+          <h3>Motion, Print &amp; Type</h3>
+          <p>The details that separate "fine" from memorable — set in motion, on paper, or cut into a custom face.</p>
+          <ul>
+            <li>Art direction</li>
+            <li>Motion &amp; 3D</li>
+            <li>Editorial &amp; packaging</li>
+            <li>Custom typography</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Selected work</div>
+          <h2>Fewer projects. More attention per pixel.</h2>
+        </div>
+        <p>A handful of the things we've shipped in the last eighteen months, across identity, web, and product.</p>
+      </div>
+
+      <div class="work-grid">
+        <a class="card span-4 reveal" href="#">
+          <div class="cover cover-1">
+            <span class="cover-tag">Brand · Web</span>
+            <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#151312" stroke-width="2">
+                <circle cx="430" cy="140" r="90" />
+                <circle cx="430" cy="140" r="140" opacity=".5" />
+                <path d="M60 340 Q 220 220 380 320 T 640 260" />
+              </g>
+              <text x="48" y="360" font-family="Fraunces, serif" font-size="64" fill="#151312">Halcyon</text>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="t">Halcyon — a slow travel journal</div>
+            <div class="y">2026</div>
+          </div>
+        </a>
+
+        <a class="card span-2 reveal" href="#">
+          <div class="cover cover-2">
+            <span class="cover-tag">Product</span>
+            <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#f3ede3" stroke-width="1.5">
+                <rect x="30" y="40" width="240" height="140" rx="10" />
+                <line x1="30" y1="80" x2="270" y2="80" />
+                <line x1="90" y1="40" x2="90" y2="180" />
+                <circle cx="60" cy="60" r="4" fill="#f3ede3" />
+                <circle cx="80" cy="60" r="4" fill="#d74e1f" stroke="none" />
+              </g>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="t">Meridian OS</div>
+            <div class="y">2025</div>
+          </div>
+        </a>
+
+        <a class="card span-3 reveal" href="#">
+          <div class="cover cover-3">
+            <span class="cover-tag">Editorial</span>
+            <svg viewBox="0 0 450 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect x="40" y="50" width="170" height="230" fill="#f3ede3" stroke="#151312" stroke-width="2"/>
+              <rect x="240" y="50" width="170" height="230" fill="#151312"/>
+              <text x="58" y="95" font-family="Fraunces, serif" font-size="28" fill="#151312">Issue 04</text>
+              <text x="258" y="95" font-family="Fraunces, serif" font-size="28" fill="#f3ede3">Machines</text>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="t">Public Forms — Issue 04</div>
+            <div class="y">2025</div>
+          </div>
+        </a>
+
+        <a class="card span-3 reveal" href="#">
+          <div class="cover cover-4">
+            <span class="cover-tag">Identity</span>
+            <svg viewBox="0 0 450 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#f6c44a" stroke-width="2">
+                <path d="M40 280 L 230 60 L 420 280 Z" />
+                <path d="M120 280 L 230 160 L 340 280" />
+              </g>
+              <text x="40" y="60" font-family="Fraunces, serif" font-size="38" fill="#f3ede3">Fieldnote</text>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="t">Fieldnote — outdoor gear co.</div>
+            <div class="y">2025</div>
+          </div>
+        </a>
+
+        <a class="card span-3 reveal" href="#">
+          <div class="cover cover-5">
+            <span class="cover-tag">Web · Motion</span>
+            <svg viewBox="0 0 450 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#151312" stroke-width="1.5">
+                <circle cx="225" cy="165" r="30" />
+                <circle cx="225" cy="165" r="70" opacity=".6" />
+                <circle cx="225" cy="165" r="110" opacity=".4" />
+                <circle cx="225" cy="165" r="150" opacity=".2" />
+              </g>
+              <text x="40" y="60" font-family="Fraunces, serif" font-size="32" fill="#151312">Rings.</text>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="t">Rings — community platform</div>
+            <div class="y">2024</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="process reveal">
+        <div class="kicker" style="color:#d74e1f;">How we work</div>
+        <h2>Four quiet weeks, then a month of very loud ones.</h2>
+        <div class="grid">
+          <div class="step">
+            <div class="n">01</div>
+            <h4>Listen</h4>
+            <p>We start with a workshop and a lot of questions. No moodboards yet.</p>
+          </div>
+          <div class="step">
+            <div class="n">02</div>
+            <h4>Frame</h4>
+            <p>A short strategy deck — the two or three ideas everything else hangs off.</p>
+          </div>
+          <div class="step">
+            <div class="n">03</div>
+            <h4>Make</h4>
+            <p>Design and build in the open. Weekly reviews, one shared Figma, one shared repo.</p>
+          </div>
+          <div class="step">
+            <div class="n">04</div>
+            <h4>Ship</h4>
+            <p>Launch, measure, iterate. We stick around for the first version that matters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pull" id="studio">
+    <div class="wrap reveal">
+      <div class="kicker">From a recent client</div>
+      <blockquote>
+        "They move like a small team and think like a bigger one. We shipped the rebrand and the new product <em>in one quarter</em>, without either feeling rushed."
+      </blockquote>
+      <div class="who">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <div style="color:var(--ink); font-weight:500;">Adaeze Okafor</div>
+          <div>Co‑founder, Meridian</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <div class="wrap reveal">
+      <h2>Have something <em>worth making</em>?</h2>
+      <div class="row-actions">
+        <a class="btn btn-primary" href="mailto:hello@studiorra.co">hello@studiorra.co <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#">Download studio deck</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="mark">S</span><span>Studiorra</span></div>
+      <p style="margin-top:14px; max-width:38ch;">An independent design studio based in Lisbon &amp; Brooklyn. Working worldwide, mostly by email.</p>
+    </div>
+    <div>
+      <h5>Studio</h5>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hello@studiorra.co">hello@studiorra.co</a></li>
+        <li><a href="#">+351 21 000 0000</a></li>
+        <li><a href="#">Press kit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Elsewhere</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Are.na</a></li>
+        <li><a href="#">Read.cv</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="bigmark" aria-hidden="true">Studiorra.</div>
+    <div class="fine">
+      <div>© 2026 Studiorra Ltd. All rights reserved.</div>
+      <div><a href="#">Colophon</a> · <a href="#">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
